@@ -45,7 +45,9 @@ def handle_query():
         elif param == "queryStockPrice":
             result = get_stock_price(request.args[param])
         else:
-            result = evaluate(request.args[param])
+            # Query strings decode '+' as space; restore plus for expressions.
+            expr = request.args[param].replace(" ", "+")
+            result = evaluate(expr)
         return _json_response(_normalize_number(result))
     except Exception:
         return _json_response(None)

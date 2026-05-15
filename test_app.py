@@ -51,6 +51,10 @@ class QueryEvalTests(RestServiceTests):
     def test_parentheses(self):
         self._eval("(2+3)*4", 20)
 
+    def test_plus_decoded_as_space(self):
+        response = self._get(query_string={"queryEval": "(2 3)*4"})
+        self.assertEqual(self._json_body(response), 20)
+
     def test_nested_parentheses(self):
         self._eval("((1+2)*3)+4", 13)
 
